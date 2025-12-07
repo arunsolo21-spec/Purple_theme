@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XTRACT | Dark Template</title>
+    
+    <!-- Fonts: Inter (Clean, Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CORE SETTINGS --- */
+        :root {
+            --bg: #050505;
+            --surface: #0f0f0f;
+            --surface-highlight: #1a1a1a;
+            --fg: #ffffff;
+            --text-muted: #888888;
+            --accent: #7c3aed; /* Purple */
+            --accent-glow: rgba(124, 58, 237, 0.5);
+            --border: 1px solid rgba(255, 255, 255, 0.1);
+            --font-main: 'Inter', sans-serif;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--fg);
+            font-family: var(--font-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--fg);
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        a { text-decoration: none; color: var(--fg); transition: 0.3s; }
+        ul { list-style: none; }
+        img { width: 100%; display: block; object-fit: cover; }
+
+        /* --- UTILS --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .text-center { text-align: center; }
+        .text-muted { color: var(--text-muted); }
+        .flex-center { display: flex; align-items: center; justify-content: center; }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 0%, #aaa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 6px 16px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        /* --- BACKGROUND GLOW --- */
+        .glow-bg {
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent-glow) 0%, rgba(0,0,0,0) 70%);
+            opacity: 0.6;
+            z-index: 0;
+            pointer-events: none;
+            filter: blur(80px);
+        }
+
+        /* --- NAVIGATION --- */
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            padding: 1.5rem 0;
+            z-index: 100;
+            background: rgba(5, 5, 5, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: var(--border);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo { font-weight: 700; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+        .logo i { color: var(--accent); }
+
+        .nav-links { display: flex; gap: 2rem; font-size: 0.9rem; color: var(--text-muted); }
+        .nav-links a:hover { color: var(--fg); }
+
+        .btn-nav {
+            background: var(--fg);
+            color: var(--bg);
+            padding: 8px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .btn-nav:hover { opacity: 0.9; }
+
+        /* --- HERO --- */
+        .hero {
+            position: relative;
+            padding-top: 180px;
+            padding-bottom: 100px;
+            overflow: hidden;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(to bottom, #fff, #bbb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 5rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 0 20px rgba(124, 58, 237, 0.4);
+            transition: 0.3s;
+        }
+        .btn-primary:hover { box-shadow: 0 0 40px rgba(124, 58, 237, 0.6); transform: translateY(-2px); }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--fg);
+            padding: 14px 32px;
+            border-radius: 12px;
+            font-weight: 600;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: 0.3s;
+        }
+        .btn-outline:hover { background: rgba(255,255,255,0.05); border-color: #fff; }
+
+        /* --- LOGO STRIP --- */
+        .logo-strip {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            opacity: 0.5;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+        .logo-item { font-weight: 600; font-size: 1.2rem; display: flex; align-items: center; gap: 8px; }
+        .logo-item i { font-size: 1.5rem; }
+
+        /* --- BENTO GRID / FEATURES --- */
+        .section-padding { padding: 6rem 0; }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: minmax(300px, auto);
+            gap: 1.5rem;
+            margin-top: 4rem;
+        }
+
+        .card {
+            background: var(--surface);
+            border: var(--border);
+            border-radius: 24px;
+            padding: 2.5rem;
+            position: relative;
+            overflow: hidden;
+            transition: 0.3s;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        
+        .card:hover {
+            border-color: rgba(255,255,255,0.2);
+            background: var(--surface-highlight);
+            transform: translateY(-5px);
+        }
+
+        .card-lg { grid-column: span 2; }
+        .card-tall { grid-row: span 2; }
+
+        .card-icon {
+            width: 50px; height: 50px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 12px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+        }
+
+        .card h3 { font-size: 1.5rem; margin-bottom: 0.8rem; font-weight: 600; }
+        .card p { font-size: 1rem; color: var(--text-muted); line-height: 1.6; }
+
+        /* Mock UI Element inside card */
+        .mock-ui {
+            margin-top: 2rem;
+            background: #000;
+            border-radius: 12px;
+            padding: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.1);
+            opacity: 0.8;
+        }
+        .mock-line { height: 10px; background: #333; border-radius: 4px; margin-bottom: 8px; }
+        .mock-line.w-50 { width: 50%; }
+        .mock-line.w-75 { width: 75%; }
+
+        /* --- CTA SECTION --- */
+        .cta-section {
+            text-align: center;
+            background: linear-gradient(180deg, rgba(124, 58, 237, 0.1) 0%, rgba(0,0,0,0) 100%);
+            border-top: var(--border);
+            border-bottom: var(--border);
+        }
+
+        /* --- FOOTER --- */
+        footer { padding: 4rem 0; color: var(--text-muted); font-size: 0.9rem; }
+        .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4rem; }
+        .footer-col h4 { color: var(--fg); margin-bottom: 1.5rem; font-size: 1rem; }
+        .footer-col ul li { margin-bottom: 0.8rem; cursor: pointer; transition: 0.3s; }
+        .footer-col ul li:hover { color: var(--fg); }
+
+        /* --- MOBILE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 3rem; }
+            .nav-links { display: none; }
+            .bento-grid { grid-template-columns: 1fr; }
+            .card-lg, .card-tall { grid-column: span 1; grid-row: span 1; }
+            .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- GLOW BACKGROUND -->
+    <div class="glow-bg"></div>
+
+    <!-- NAV -->
+    <nav>
+        <div class="container nav-inner">
+            <div class="logo"><i class="fas fa-cube"></i> XTRACT</div>
+            <div class="nav-links">
+                <a href="#">Home</a>
+                <a href="#">Features</a>
+                <a href="#">Pricing</a>
+                <a href="#">About</a>
+            </div>
+            <a href="#" class="btn-nav">Book a call</a>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container text-center">
+            <span class="pill">v2.0 Now Available</span>
+            <h1>Intelligent Automation for<br>Modern Businesses.</h1>
+            <p>Xtract brings AI automation to your fingertips & streamlines tasks. We design tools that help you work smarter, not harder.</p>
+            
+            <div class="hero-btns">
+                <a href="#" class="btn-primary">Get Started <i class="fas fa-arrow-right" style="margin-left:8px; font-size:0.8em;"></i></a>
+                <a href="#" class="btn-outline">View Services</a>
+            </div>
+
+            <p class="text-muted" style="font-size: 0.9rem; margin-bottom: 1rem;">TRUSTED BY TEAMS AT</p>
+            <div class="logo-strip">
+                <div class="logo-item"><i class="fab fa-aws"></i> Amazon</div>
+                <div class="logo-item"><i class="fab fa-google"></i> Google</div>
+                <div class="logo-item"><i class="fab fa-stripe"></i> Stripe</div>
+                <div class="logo-item"><i class="fab fa-spotify"></i> Spotify</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES BENTO GRID -->
+    <section class="container section-padding">
+        <div class="text-center" style="margin-bottom: 4rem;">
+            <span class="pill" style="color: var(--accent); border-color: var(--accent);">Our Services</span>
+            <h2 style="font-size: 2.5rem; margin-bottom: 1rem;">AI Solutions That Take Your<br>Business to the Next Level</h2>
+            <p class="text-muted">Streamline internal operations by automating manual workflows.</p>
+        </div>
+
+        <div class="bento-grid">
+            <!-- Large Card Left -->
+            <div class="card card-lg">
+                <div>
+                    <div class="card-icon"><i class="fas fa-robot"></i></div>
+                    <h3>Automate Repetitive Tasks</h3>
+                    <p>We help you streamline internal operations by automating manual workflows like data entry, reporting, and approval chains.</p>
+                </div>
+                <div class="mock-ui">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:1rem; color:#666; font-size:0.8rem;">
+                        <span>Active Workflows</span>
+                        <span>Running...</span>
+                    </div>
+                    <div class="mock-line w-75"></div>
+                    <div class="mock-line w-50"></div>
+                    <div class="mock-line w-75"></div>
+                </div>
+            </div>
+
+            <!-- Tall Card Right -->
+            <div class="card card-tall">
+                <div class="card-icon"><i class="fas fa-brain"></i></div>
+                <h3>Intelligent Insights</h3>
+                <p>Unlock hidden value in your data with predictive analytics models.</p>
+                <div class="mock-ui" style="flex:1; margin-top:2rem; background: linear-gradient(180deg, #111, #000);">
+                    <div style="height: 100%; display: flex; align-items: flex-end; gap: 10px; padding-top: 20px;">
+                        <div style="width: 20%; height: 40%; background: #333; border-radius: 4px;"></div>
+                        <div style="width: 20%; height: 70%; background: var(--accent); border-radius: 4px;"></div>
+                        <div style="width: 20%; height: 50%; background: #333; border-radius: 4px;"></div>
+                        <div style="width: 20%; height: 80%; background: #333; border-radius: 4px;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Standard Card -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-bolt"></i></div>
+                <h3>Instant Deploy</h3>
+                <p>Launch your automation in minutes, not months. Pre-built templates included.</p>
+            </div>
+
+            <!-- Standard Card -->
+            <div class="card">
+                <div class="card-icon"><i class="fas fa-shield-alt"></i></div>
+                <h3>Enterprise Security</h3>
+                <p>Bank-grade encryption and SOC2 compliance out of the box.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta-section section-padding">
+        <div class="container">
+            <h2 style="font-size: 3rem; margin-bottom: 2rem;">Ready to modernize<br>your workflow?</h2>
+            <a href="#" class="btn-primary">Start Building Now</a>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="logo" style="margin-bottom: 1rem; color: #fff;"><i class="fas fa-cube"></i> XTRACT</div>
+                <p>Empowering businesses with the next generation of automation tools.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Platform</h4>
+                <ul>
+                    <li>Features</li>
+                    <li>Integrations</li>
+                    <li>Pricing</li>
+                    <li>Changelog</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <ul>
+                    <li>About Us</li>
+                    <li>Careers</li>
+                    <li>Blog</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Legal</h4>
+                <ul>
+                    <li>Privacy Policy</li>
+                    <li>Terms of Service</li>
+                    <li>Cookie Policy</li>
+                </ul>
+            </div>
+        </div>
+        <div class="container text-center" style="margin-top: 4rem; padding-top: 2rem; border-top: var(--border);">
+            <p>&copy; 2025 Xtract Inc. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
